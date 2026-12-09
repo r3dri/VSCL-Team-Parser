@@ -16,6 +16,11 @@
     "dist:linux": "electron-vite build && electron-builder --linux",
 	  "dist:win": "npm run icon && electron-vite build && electron-builder --win"
   },
+  "allowScripts": {
+  "electron@32.3.3": true,
+  "esbuild@0.21.5": true,
+  "sharp@0.33.5": true
+  },
   "dependencies": {
     "adm-zip": "^0.5.16",
     "cheerio": "^1.0.0",
@@ -80,10 +85,5 @@
       ],
       "category": "Utility"
     }
-  },
-  "allowScripts": {
-    "electron@32.3.3": true,
-    "esbuild@0.21.5": true,
-    "sharp@0.33.5": true
   }
 }
