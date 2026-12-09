@@ -20,7 +20,7 @@ jobs:
           cache: 'npm'
 
       - name: Установка зависимостей
-        run: npm ci
+        run: npm install
 
       - name: Сборка приложения
         run: npm run build
