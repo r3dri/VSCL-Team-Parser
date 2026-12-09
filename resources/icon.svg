@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 256 256" width="256" height="256">
+<defs>
+<linearGradient id="pi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0C1826"/><stop offset="1" stop-color="#03070D"/></linearGradient>
+<radialGradient id="hi" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#00E5FF" stop-opacity=".30"/><stop offset="1" stop-color="#00E5FF" stop-opacity="0"/></radialGradient>
+<linearGradient id="ci" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FF6FF"/><stop offset=".5" stop-color="#22E0F7"/><stop offset="1" stop-color="#0FB6E8"/></linearGradient>
+<linearGradient id="bi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E86E6"/><stop offset="1" stop-color="#0A4FA8"/></linearGradient>
+<linearGradient id="ii" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08192B"/><stop offset="1" stop-color="#04101E"/></linearGradient>
+<filter id="si" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="9.52"/></filter>
+<g id="mi">
+    <path d="M100 24 H156 L190 58 V126 L214 150 V190 L128 238 L42 190 V150 L66 126 V58 Z" fill="url(#ii)" stroke="#2BE8FF" stroke-width="4.38" stroke-linejoin="miter"/>
+    <path d="M100 24 H156 L190 58 V126 L214 150 V190 L128 238 L42 190 V150 L66 126 V58 Z" transform="translate(128,131) scale(0.88) translate(-128,-131)" fill="none" stroke="#1A6FD6" stroke-width="5.11" stroke-linejoin="miter"/>
+    <path d="M128 58 L166 96 H146 V148 H168 L128 192 L88 148 H110 V96 H90 Z" transform="translate(0,5)" fill="#0A3E86" opacity=".95"/>
+    <path d="M128 58 L166 96 H146 V148 H168 L128 192 L88 148 H110 V96 H90 Z" fill="url(#ci)" stroke="#0A4FA8" stroke-width="2.19" stroke-linejoin="miter"/>
+    <path d="M54 160 L114 192 V210 L54 178 Z" fill="url(#bi)" stroke="#2BE8FF" stroke-width="1.75" stroke-linejoin="miter" opacity=".95"/>
+    <path d="M202 160 L142 192 V210 L202 178 Z" fill="url(#bi)" stroke="#2BE8FF" stroke-width="1.75" stroke-linejoin="miter" opacity=".95"/>
+  </g>
+</defs>
+<rect width="256" height="256" rx="55" fill="url(#pi)"/><rect width="256" height="256" rx="55" fill="url(#hi)"/>
+<g opacity="0.799" filter="url(#si)"><use href="#mi" xlink:href="#mi"/></g>
+<use href="#mi" xlink:href="#mi"/>
+<rect x=".75" y=".75" width="254.5" height="254.5" rx="54.25" fill="none" stroke="#FFFFFF" stroke-opacity=".07" stroke-width="1.5"/>
+</svg>

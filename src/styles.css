@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background-toast: #000;
+  --background-mask-70: rgba(0, 0, 0, .7);
+  --background-mask-50: rgba(0, 0, 0, .5);
+  --background-mask-10: rgba(0, 0, 0, .1);
+  --background-mask-05: rgba(0, 0, 0, .05);
+  --background-mask-03: rgba(0, 0, 0, .03);
+  --text-white: #fff;
+  --text-white-50: rgba(255, 255, 255, .5);
+  --text-white-70: rgba(255, 255, 255, .7);
+  --accent: #007bff;
+  --line: rgba(255, 255, 255, .1);
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  background: #000;
+  color: var(--text-white);
+}
+
+body {
+  font-family: Manrope, Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.drag { -webkit-app-region: drag; }
+.nodrag { -webkit-app-region: no-drag; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, .14);
+  border-radius: 8px;
+  border: 2px solid #000;
+  transition: background .15s ease;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(0, 123, 255, .65); }
+::-webkit-scrollbar-corner { background: transparent; }
+
+.vs-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.vs-scroll::-webkit-scrollbar-track { background: rgba(255, 255, 255, .03); border-radius: 8px; }
+.vs-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, .18);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 8px;
+}
+.vs-scroll::-webkit-scrollbar-thumb:hover { background: rgba(0, 123, 255, .75); background-clip: padding-box; }
+
+::selection { background: var(--accent); color: #fff; }
+
+.checker {
+  background-image:
+    linear-gradient(45deg, rgba(255, 255, 255, .06) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255, 255, 255, .06) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, .06) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, .06) 75%);
+  background-size: 12px 12px;
+  background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+}
+
+.glow {
+  box-shadow: 0 0 0 1px rgba(0, 123, 255, .4), 0 10px 30px -14px rgba(0, 123, 255, .7);
+}
+
+input, select, button, textarea { font-family: inherit; }
+input:focus-visible, textarea:focus-visible { border-color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
