@@ -32,8 +32,8 @@
 ## Установка
 
 Скачайте со страницы [Releases](../../releases/latest):
-- `VSCL-Team-Parser-Setup-1.0.0.exe` — установщик;
-- `VSCL-Team-Parser-1.0.0-portable.exe` — без установки.
+- `VSCL-Team-Parser-Setup-x.x.x.exe` — установщик;
+- `VSCL-Team-Parser-x.x.x-portable.exe` — без установки.
 
 > Сборки не подписаны, поэтому Windows SmartScreen может предупредить: «Подробнее» → «Выполнить в любом случае».
 
