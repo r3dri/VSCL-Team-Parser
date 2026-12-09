@@ -35,9 +35,6 @@ jobs:
       - name: Установка зависимостей
         run: npm ci --allow-scripts=electron,esbuild,sharp
 
-      - name: Иконки
-        run: npm run icon
-
       - name: Сборка приложения
         run: npm run build
 
