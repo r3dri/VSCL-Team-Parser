@@ -2,32 +2,41 @@
   "name": "vscl-team-parser",
   "version": "2.0.0",
   "description": "Экспорт команд турниров VSCL",
-  
   "main": "out/main/main.js",
   "author": "r3dri",
   "license": "MIT",
-  "repository": { "type": "git", "url": "https://github.com/r3dri/vscl-team-parser.git" },
-  "keywords": ["vscl", "esports", "electron", "react", "xlsx", "logos"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/r3dri/vscl-team-parser.git"
+  },
+  "keywords": [
+    "vscl",
+    "esports",
+    "electron",
+    "react",
+    "xlsx",
+    "logos"
+  ],
   "scripts": {
     "dev": "electron-vite dev",
     "build": "electron-vite build",
     "icon": "node scripts/make-icon.mjs",
     "dist:mac": "electron-vite build && electron-builder --mac",
     "dist:linux": "electron-vite build && electron-builder --linux",
-	  "dist:win": "npm run icon && electron-vite build && electron-builder --win"
+    "dist:win": "npm run icon && electron-vite build && electron-builder --win"
   },
   "allowScripts": {
-  "electron@32.3.3": true,
-  "esbuild@0.21.5": true,
-  "sharp@0.33.5": true
+    "electron@32.3.3": true,
+    "esbuild@0.21.5": true,
+    "sharp@0.33.5": true
   },
   "dependencies": {
     "adm-zip": "^0.5.16",
+    "call-bind-apply-helpers": "^1.0.0",
     "cheerio": "^1.0.0",
     "exceljs": "^4.4.0",
     "fast-xml-parser": "^4.5.0",
-    "sharp": "^0.33.5",
-    "call-bind-apply-helpers": "^1.0.0"
+    "sharp": "^0.33.5"
   },
   "devDependencies": {
     "@types/adm-zip": "^0.5.5",
@@ -36,7 +45,7 @@
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^4.3.2",
     "autoprefixer": "^10.4.20",
-    "electron": "^32.2.0",
+    "electron": "^32.3.3",
     "electron-builder": "^25.1.8",
     "electron-vite": "^2.3.0",
     "framer-motion": "^11.11.9",
@@ -62,7 +71,10 @@
     ],
     "asar": false,
     "win": {
-      "target": ["nsis", "portable"],
+      "target": [
+        "nsis",
+        "portable"
+      ],
       "icon": "resources/icon.ico"
     },
     "portable": {
