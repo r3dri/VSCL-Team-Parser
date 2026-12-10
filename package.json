@@ -17,39 +17,33 @@
     "xlsx",
     "logos"
   ],
-	"scripts": {
-	  "dev": "electron-vite dev",
-	  "build": "electron-vite build",
-	  "icon": "node scripts/make-icon.mjs",
-	  "dist:mac": "electron-vite build && electron-builder --mac",
-	  "dist:linux": "electron-vite build && electron-builder --linux",
-	  "dist:win": "npm run icon && electron-vite build && electron-builder --win && npm run copy-deps",
-	  "copy-deps": "xcopy /E /I /Y node_modules release\\win-unpacked\\resources\\app\\node_modules"
-	},
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "icon": "node scripts/make-icon.mjs",
+    "dist:mac": "electron-vite build && electron-builder --mac",
+    "dist:linux": "electron-vite build && electron-builder --linux",
+    "dist:win": "npm run icon && electron-vite build && electron-builder --win"
+  },
   "allowScripts": {
     "electron@32.3.3": true,
     "esbuild@0.21.5": true,
     "sharp@0.33.5": true
   },
-	"dependencies": {
-	  "adm-zip": "^0.5.16",
-	  "call-bind-apply-helpers": "^1.0.2",
-	  "call-bind": "^1.0.8",
-	  "chainsaw": "^0.1.0",
-	  "cheerio": "^1.0.0",
-	  "dunder-proto": "^1.0.1",
-	  "es-define-property": "^1.0.1",
-	  "es-errors": "^1.3.0",
-	  "exceljs": "^4.4.0",
-	  "fast-xml-parser": "^4.5.0",
-	  "get-intrinsic": "^1.3.0",
-	  "get-proto": "^1.0.1",
-	  "set-function-length": "^1.2.2",
-	  "sharp": "^0.33.5",
-	  "traverse": "^0.6.11",
-	  "unzipper": "^0.12.3",
-	  "which-typed-array": "^1.1.18"
-	},
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "call-bind-apply-helpers": "^1.0.2",
+    "cheerio": "^1.0.0",
+    "es-define-property": "^1.0.1",
+    "es-errors": "^1.3.0",
+    "exceljs": "^4.4.0",
+    "fast-xml-parser": "^4.5.0",
+    "get-intrinsic": "^1.3.0",
+    "set-function-length": "^1.2.2",
+    "sharp": "^0.33.5",
+    "traverse": "^0.6.14",
+    "unzipper": "^0.12.5"
+  },
   "devDependencies": {
     "@types/adm-zip": "^0.5.5",
     "@types/node": "^22.7.5",
@@ -71,32 +65,32 @@
     "zustand": "^5.0.0"
   },
   "build": {
-  "appId": "ru.vscl.teamparser",
-  "productName": "VSCL Team Parser",
-  "directories": {
-    "output": "release",
-    "buildResources": "resources"
-  },
-  "files": [
-    "out/**/*",
-    "package.json",
-    "node_modules/**/*"
-  ],
-  "asar": false,
-  "win": {
-    "target": [
-      "nsis",
-      "portable"
+    "appId": "ru.vscl.teamparser",
+    "productName": "VSCL Team Parser",
+    "directories": {
+      "output": "release",
+      "buildResources": "resources"
+    },
+    "files": [
+      "out/**/*",
+      "package.json"
     ],
-    "icon": "resources/icon.ico"
-  },
-  "portable": {
-    "artifactName": "${productName}-${version}-portable.${ext}"
-  },
-  "nsis": {
-    "oneClick": false,
-    "allowToChangeInstallationDirectory": true,
-    "createDesktopShortcut": true
+    "asar": false,
+    "afterPack": "scripts/fix-deps.js",
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "resources/icon.ico"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-portable.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    }
   }
-}
 }
