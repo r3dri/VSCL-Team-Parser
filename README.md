@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/ВАШ_ЛОГИН/vscl-team-parser?style=flat-square" alt="Release"></a>
-  <a href="../../releases"><img src="https://img.shields.io/github/downloads/ВАШ_ЛОГИН/vscl-team-parser/total?style=flat-square" alt="Downloads"></a>
+  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/r3dri/vscl-team-parser?style=flat-square" alt="Release"></a>
+  <a href="../../releases"><img src="https://img.shields.io/github/downloads/r3dri/vscl-team-parser/total?style=flat-square" alt="Downloads"></a>
   <img src="https://img.shields.io/badge/platform-Windows-007bff?style=flat-square" alt="Windows">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-28a745?style=flat-square" alt="MIT"></a>
 </p>
