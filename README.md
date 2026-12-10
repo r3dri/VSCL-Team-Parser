@@ -42,7 +42,7 @@
 Требуется Node.js 20+.
 
 ```bash
-git clone https://github.com/ВАШ_ЛОГИН/vscl-team-parser.git
+git clone https://github.com/r3dri/vscl-team-parser.git
 cd vscl-team-parser
 npm ci            # если install-скрипты заблокированы: npm ci --allow-scripts=electron,esbuild,sharp
 npm run dev       # окно с hot-reload
