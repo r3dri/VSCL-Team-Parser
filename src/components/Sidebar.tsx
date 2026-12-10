@@ -108,7 +108,7 @@ export default function Sidebar() {
         <div className="mt-2 flex items-center gap-1.5 text-[10px] text-white/25">
           <span className={`h-1.5 w-1.5 rounded-full ${running ? 'animate-pulse bg-accent' : 'bg-ok'}`} />
           {running ? 'Идёт загрузка' : 'Готов к работе'}
-          <span className="ml-auto tabular-nums">v1.0.0</span>
+          <span className="ml-auto tabular-nums">v2.0.0</span>
         </div>
       </div>
     </aside>
