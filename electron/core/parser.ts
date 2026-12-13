@@ -13,6 +13,9 @@ export function normalizeUrl(input: string): string {
   if (/^\d+$/.test(s)) return `https://www.vscl.ru/tournaments/${s}/participants`;
   const u = new URL(s);
   if (!/(^|\.)vscl\.ru$/i.test(u.hostname)) throw new Error('Разрешён только домен vscl.ru');
+  // Любая ссылка вида /tournaments/<id>/... сокращается до /tournaments/<id>/
+  const m = u.pathname.match(/^\/tournaments\/(\d+)(?:\/|$)/i);
+  if (m) return `https://www.vscl.ru/tournaments/${m[1]}/participants`;
   if (!/participants/.test(u.pathname)) u.pathname = u.pathname.replace(/\/$/, '') + '/participants';
   return u.toString();
 }

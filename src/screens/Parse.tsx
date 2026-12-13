@@ -15,7 +15,7 @@ export default function Parse() {
     <div className="mx-auto flex max-w-3xl flex-col gap-5">
       <div>
         <h1 className="text-2xl font-extrabold">Парсинг команд с турнира VSCL.RU</h1>
-        <p className="mt-1 text-sm text-mute">Ссылка на страницу участников или ID турнира</p>
+        <p className="mt-1 text-sm text-mute">Вставьте ссылку на страницу турнира:</p>
       </div>
 
       <Card>

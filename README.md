@@ -32,8 +32,7 @@
 ## Установка
 
 Скачайте со страницы [Releases](../../releases/latest):
-- `VSCL-Team-Parser-Setup-x.x.x.exe` — установщик;
-- `VSCL-Team-Parser-x.x.x-portable.exe` — без установки.
+- `VSCL-Team-Parser-Setup-x.x.x.exe` — установщик.
 
 > Сборки не подписаны, поэтому Windows SmartScreen может предупредить: «Подробнее» → «Выполнить в любом случае».
 
@@ -46,7 +45,7 @@ git clone https://github.com/r3dri/vscl-team-parser.git
 cd vscl-team-parser
 npm ci            # если install-скрипты заблокированы: npm ci --allow-scripts=electron,esbuild,sharp
 npm run dev       # окно с hot-reload
-npm run dist:win  # установщик + portable в release/
+npm run dist:win  # установщик в release/
 ```
 
 ### Скрипты

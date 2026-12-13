@@ -139,7 +139,7 @@ export default function Export() {
 
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <label className="flex items-center gap-2 text-sm">
-            Качество логотипов:
+            Разрешение логотипов:
             <Select
               value={maxSide}
               options={SIZE_OPTIONS}

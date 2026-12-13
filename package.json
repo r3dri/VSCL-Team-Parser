@@ -1,6 +1,6 @@
 {
   "name": "vscl-team-parser",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Экспорт команд турниров VSCL",
   "main": "out/main/main.js",
   "author": "r3dri",
@@ -78,14 +78,8 @@
     "asar": false,
     "afterPack": "scripts/fix-deps.js",
     "win": {
-      "target": [
-        "nsis",
-        "portable"
-      ],
+      "target": "nsis",
       "icon": "resources/icon.ico"
-    },
-    "portable": {
-      "artifactName": "${productName}-${version}-portable.${ext}"
     },
     "nsis": {
       "oneClick": false,

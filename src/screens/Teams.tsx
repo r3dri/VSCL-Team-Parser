@@ -33,7 +33,7 @@ export default function Teams() {
 
       <Card className="overflow-hidden p-0">
         <div className={`grid ${cols} gap-3 border-b border-line px-4 py-3 text-[11px] font-bold uppercase text-mute`}>
-          <span /><span>Логотип</span><span>Name</span><span>ShortName</span><span>Country</span><span>Статус</span>
+          <span /><span>Логотип</span><span>Name</span><span>ShortName</span><span>Country</span><span>Разрешение</span>
         </div>
         {teams.map((t, i) => (
           <motion.div key={t.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i * 0.015, 0.3) }}
