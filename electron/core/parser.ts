@@ -20,7 +20,7 @@ export function normalizeUrl(input: string): string {
   return u.toString();
 }
 
-/** Список участников + пагинация. Имена/логотипы берём прямо из карточек, если они там есть. */
+/** Список участников + пагинация. Данные команд всегда загружаются с их страниц. */
 export async function collectCards(url: string, signal: AbortSignal, log: (t: string) => void): Promise<Card[]> {
   const cards = new Map<string, Card>();
 
@@ -32,15 +32,7 @@ export async function collectCards(url: string, signal: AbortSignal, log: (t: st
       if (!href) return;
       const abs = new URL(href, base).toString();
       if (!/\/teams?\//i.test(abs) || cards.has(abs)) return;
-      const img = $(el).find('img').first();
-      const src = img.attr('src');
-      const title = $(el).find('.vcard-nickname, .team-name, .name').first().text().trim();
-      cards.set(abs, {
-        id: idFromUrl(abs),
-        url: abs,
-        name: title || a.attr('title')?.trim() || img.attr('alt')?.trim() || undefined,
-        logoUrl: src ? new URL(src, base).toString() : undefined
-      });
+      cards.set(abs, { id: idFromUrl(abs), url: abs });
     };
     $('div.col-2.mb-3').each((_, el) => take(el));
     if (!cards.size) $('a[href*="/teams/"]').each((_, el) => {
@@ -69,7 +61,7 @@ export async function collectCards(url: string, signal: AbortSignal, log: (t: st
   return [...cards.values()];
 }
 
-/** Карточка команды. ВНИМАНИЕ: fullname → Name, nickname → ShortName (в старом скрипте было наоборот). */
+/** Данные со страницы команды: nickname → Name (полное название), fullname → ShortName (короткое). */
 export async function parseTeam(url: string, signal: AbortSignal): Promise<Card> {
   const $ = cheerio.load(await fetchText(url, { signal }));
   const full = $('span.vcard-fullname').first().text().trim();
@@ -79,8 +71,8 @@ export async function parseTeam(url: string, signal: AbortSignal): Promise<Card>
   if (!full && !nick) throw new Error('Имя команды не найдено');
   return {
     id: idFromUrl(url), url,
-    name: full || nick,
-    shortName: nick || full,
+    name: nick || full,
+    shortName: full || nick,
     country,
     logoUrl: src ? new URL(src, url).toString() : undefined
   };

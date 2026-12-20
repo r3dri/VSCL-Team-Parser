@@ -3,11 +3,11 @@ import { useStore } from '../store';
 import { Btn, Card, Ring, Badge } from '../components/ui';
 
 export default function Parse() {
-  const { url, setUrl, fast, setFast, running, setRunning, progress, reset, toast, setScreen, teams } = useStore();
+  const { url, setUrl, running, setRunning, progress, reset, toast, setScreen, teams } = useStore();
 
   const start = async () => {
     reset(); setRunning(true);
-    const r = await window.api.parseStart({ url, fast });
+    const r = await window.api.parseStart({ url });
     if (!r.ok) { setRunning(false); toast(r.error ?? 'Не удалось запустить', 'err'); }
   };
 
@@ -27,10 +27,9 @@ export default function Parse() {
             ? <Btn variant="danger" onClick={() => window.api.parseCancel()}><Square size={15} />Отмена</Btn>
             : <Btn variant="accent" onClick={start}><Play size={15} />Загрузить</Btn>}
         </div>
-        <label className="mt-4 flex cursor-pointer items-center gap-2 text-sm text-mute">
-          <input type="checkbox" checked={fast} onChange={(e) => setFast(e.target.checked)} className="accent-accent" />
-          Быстрый режим — брать данные из карточек списка, без захода на страницу каждой команды
-        </label>
+        <p className="mt-4 text-sm text-mute">
+          Названия, короткие имена и логотипы загружаются со страницы каждой команды.
+        </p>
       </Card>
 
       {(running || progress.total > 0) && (

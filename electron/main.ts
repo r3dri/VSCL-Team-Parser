@@ -39,9 +39,9 @@ function createWindow() {
   else win.loadFile(path.join(__dirname, '../renderer/index.html'));
 }
 
-async function runJob(rawUrl: string, fast: boolean, signal: AbortSignal) {
+async function runJob(rawUrl: string, signal: AbortSignal) {
   const url = normalizeUrl(rawUrl);
-  setSettings({ lastUrl: url, fast });
+  setSettings({ lastUrl: url });
   send({ type: 'progress', progress: { total: 0, done: 0, ok: 0, errors: 0, phase: 'Список участников' } });
 
   const cards = await collectCards(url, signal, (t) => log('info', t));
@@ -57,8 +57,7 @@ async function runJob(rawUrl: string, fast: boolean, signal: AbortSignal) {
       country: card.country ?? '', status: 'pending', selected: true
     };
     try {
-      const needPage = !fast || !card.name || !card.logoUrl;
-      const data = needPage ? await parseTeam(card.url, signal) : card;
+      const data = await parseTeam(card.url, signal);
       Object.assign(team, {
         name: data.name ?? team.name, shortName: data.shortName ?? team.shortName,
         country: data.country ?? team.country, logoUrl: data.logoUrl
@@ -90,11 +89,11 @@ app.whenReady().then(() => {
   if (process.platform === 'win32') app.setAppUserModelId('ru.vscl.teamparser');
   createWindow();
 
-  ipcMain.handle('parse:start', async (_e, { url, fast }) => {
+  ipcMain.handle('parse:start', async (_e, { url }) => {
     if (job) return { ok: false, error: 'Задача уже выполняется' };
     job = new AbortController();
     const signal = job.signal;
-    runJob(url, fast, signal)
+    runJob(url, signal)
       .catch((e) => { log('error', e.message); send({ type: 'done', summary: { total: 0, ok: 0, errors: 1, canceled: false } }); })
       .finally(() => { job = null; });
     return { ok: true };

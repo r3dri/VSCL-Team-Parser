@@ -6,7 +6,6 @@ export type Screen = 'parse' | 'teams' | 'export' | 'log';
 interface S {
   screen: Screen; setScreen: (s: Screen) => void;
   url: string; setUrl: (v: string) => void;
-  fast: boolean; setFast: (v: boolean) => void;
   teams: Team[]; upsert: (t: Team) => void; patch: (id: string, p: Partial<Team>) => void;
   toggleAll: (v: boolean) => void; reset: () => void;
   running: boolean; setRunning: (v: boolean) => void;
@@ -19,7 +18,6 @@ interface S {
 export const useStore = create<S>()((set, get) => ({
   screen: 'parse', setScreen: (screen) => set({ screen }),
   url: '', setUrl: (url) => set({ url }),
-  fast: true, setFast: (fast) => set({ fast }),
   teams: [],
   upsert: (t) => set({ teams: [...get().teams.filter((x) => x.id !== t.id), t].sort((a, b) => a.name.localeCompare(b.name, 'ru')) }),
   patch: (id, p) => set({ teams: get().teams.map((t) => (t.id === id ? { ...t, ...p } : t)) }),

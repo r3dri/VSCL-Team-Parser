@@ -10,7 +10,6 @@ import Log from './screens/Log';
 export default function App() {
   const screen = useStore((s) => s.screen);
   const setUrl = useStore((s) => s.setUrl);
-  const setFast = useStore((s) => s.setFast);
   const upsert = useStore((s) => s.upsert);
   const setProgress = useStore((s) => s.setProgress);
   const addLog = useStore((s) => s.addLog);
@@ -20,7 +19,6 @@ export default function App() {
   useEffect(() => {
     window.api.getSettings().then((s) => {
       setUrl(s.lastUrl);
-      setFast(s.fast);
     });
     return window.api.onEvent((e) => {
       if (e.type === 'team') upsert(e.team);
@@ -34,7 +32,7 @@ export default function App() {
         );
       }
     });
-  }, [setUrl, setFast, upsert, setProgress, addLog, setRunning, toast]);
+  }, [setUrl, upsert, setProgress, addLog, setRunning, toast]);
 
   return (
     <div className="flex h-full flex-col bg-bg text-text">

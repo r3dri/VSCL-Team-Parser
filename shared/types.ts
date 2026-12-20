@@ -21,7 +21,7 @@ export interface LogItem { ts: number; level: 'info' | 'warn' | 'error'; text: s
 export interface Check { ok: boolean; label: string; info?: boolean }
 export interface ExportTeam { id: string; name: string; shortName: string; country: string }
 export interface ExportResult { file: string; teams: number; images: number; chunks: number; warnings: string[]; checks: Check[] }
-export interface Settings { lastUrl: string; lastDir: string; fast: boolean; maxSide: number }
+export interface Settings { lastUrl: string; lastDir: string; maxSide: number }
 
 export type MainEvent =
   | { type: 'progress'; progress: Progress }
@@ -32,7 +32,7 @@ export type MainEvent =
 export interface LogoExportResult { dir: string; saved: number; errors: string[] }
 
 export interface Api {
-  parseStart(input: { url: string; fast: boolean }): Promise<{ ok: boolean; error?: string }>;
+  parseStart(input: { url: string }): Promise<{ ok: boolean; error?: string }>;
   parseCancel(): Promise<void>;
   onEvent(cb: (e: MainEvent) => void): () => void;
   setLogoFromFile(teamId: string): Promise<Team | null>;
