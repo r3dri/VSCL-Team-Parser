@@ -1,6 +1,6 @@
 {
   "name": "vscl-team-parser",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Экспорт команд турниров VSCL",
   "main": "out/main/main.js",
   "author": "r3dri",
